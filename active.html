@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>TRON Payment</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#0d1117;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.card{
+    width:95%;
+    max-width:380px;
+    height:95vh;
+    background:#161b22;
+    border-radius:18px;
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    color:#fff;
+    box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
+h1{
+    text-align:center;
+    font-size:24px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#9ca3af;
+    font-size:14px;
+    margin-top:5px;
+}
+
+.amount{
+    background:#16a34a;
+    border-radius:12px;
+    padding:15px;
+    text-align:center;
+}
+
+.amount h2{
+    font-size:32px;
+}
+
+.amount p{
+    margin-top:8px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.timer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#0d1117;
+    padding:12px;
+    border-radius:10px;
+    margin-top:12px;
+}
+
+#countdown{
+    font-size:20px;
+    font-weight:bold;
+    color:#16a34a;
+}
+
+.status{
+    background:#22272e;
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+    margin-top:12px;
+}
+
+.dot{
+    display:inline-block;
+    width:10px;
+    height:10px;
+    background:#ff9800;
+    border-radius:50%;
+    margin-right:8px;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:.3;}
+}
+
+.qr{
+    text-align:center;
+    margin:15px 0;
+}
+
+.qr img{
+    width:150px;
+    height:150px;
+    background:#fff;
+    padding:8px;
+    border-radius:10px;
+}
+
+.network{
+    color:#9ca3af;
+    font-size:13px;
+    margin-bottom:5px;
+}
+
+.wallet-row{
+    display:flex;
+    gap:8px;
+}
+
+.wallet{
+    flex:1;
+    background:#0d1117;
+    border:1px solid #30363d;
+    padding:10px;
+    border-radius:8px;
+    font-size:12px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.copy-btn{
+    width:65px;
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:13px;
+}
+
+.copy-btn:active{
+    transform:scale(.97);
+}
+
+.pay-btn{
+    margin-top:15px;
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#16a34a;
+    color:#fff;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.pay-btn:active{
+    transform:scale(.98);
+}
+
+.footer{
+    text-align:center;
+    color:#9ca3af;
+    font-size:12px;
+    margin-top:10px;
+}
+
+.success{
+    background:#15803d !important;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div>
+
+<h1>TRON Payment</h1>
+
+<p class="subtitle">
+Send the exact amount below to complete your payment.
+</p>
+
+<div class="amount">
+
+<h2>$100.00</h2>
+
+<p id="trxAmount">Loading...</p>
+
+</div>
+
+<div class="timer">
+
+<span>Time Remaining</span>
+
+<span id="countdown">30:00</span>
+
+</div>
+
+<div class="status" id="status">
+
+<span class="dot"></span>
+
+Waiting for Payment
+
+</div>
+
+<div class="qr">
+
+<img id="qr">
+
+</div>
+
+<div class="network">
+Network
+</div>
+
+<div style="font-weight:bold;margin-bottom:15px;">
+TRON (TRC20)
+</div>
+
+<div class="network">
+Wallet Address
+</div>
+
+<div class="wallet-row">
+
+<div class="wallet" id="wallet">
+Loading...
+</div>
+
+<button class="copy-btn" onclick="copyWallet()">
+Copy
+</button>
+
+</div>
+
+</div>
+
+<div>
+
+<button class="pay-btn" onclick="paid()">
+✔ I've Paid
+</button>
+
+<div class="footer">
+Your payment will be verified after it is received.
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// ==========================
+// CHANGE THESE VALUES
+// ==========================
+
+const usdAmount = 100;
+const trxPrice = 0.27;
+const wallet = "TQkxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+
+// ==========================
+
+document.getElementById("wallet").innerText = wallet;
+
+document.getElementById("trxAmount").innerHTML =
+"≈ " + (usdAmount / trxPrice).toFixed(2) + " TRX";
+
+document.getElementById("qr").src =
+"https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" +
+encodeURIComponent(wallet);
+
+// Copy Wallet
+
+function copyWallet(){
+
+navigator.clipboard.writeText(wallet);
+
+const btn=document.querySelector(".copy-btn");
+
+btn.innerHTML="Copied";
+
+setTimeout(()=>{
+
+btn.innerHTML="Copy";
+
+},1500);
+
+}
+
+// I've Paid Button
+
+function paid(){
+
+const status=document.getElementById("status");
+
+status.classList.add("success");
+
+status.innerHTML="✅ Payment Submitted for Verification";
+
+}
+
+// Countdown Timer
+
+let totalSeconds=1800;
+
+const timer=setInterval(function(){
+
+let minutes=Math.floor(totalSeconds/60);
+
+let seconds=totalSeconds%60;
+
+document.getElementById("countdown").innerHTML=
+String(minutes).padStart(2,'0')+":"+
+String(seconds).padStart(2,'0');
+
+if(totalSeconds<=0){
+
+clearInterval(timer);
+
+document.getElementById("status").innerHTML="❌ Payment Expired";
+
+}
+
+totalSeconds--;
+
+},1000);
+
+</script>
+
+</body>
+</html>

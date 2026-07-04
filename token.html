@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Get TokenID</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        text-align: center;
+        width: 320px;
+        background: #111827;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+        margin-bottom: 5px;
+    }
+
+    .sub-text {
+        font-size: 14px;
+        color: #9ca3af;
+        margin-bottom: 15px;
+    }
+
+    .amount {
+        background: #1f2937;
+        padding: 10px;
+        border-radius: 10px;
+        margin: 10px 0;
+        font-weight: bold;
+        color: #22c55e;
+    }
+
+    .payment-box {
+        background: #1f2937;
+        padding: 15px;
+        border-radius: 12px;
+        margin-top: 10px;
+    }
+
+    .payment-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    img {
+        width: 60px;
+        border-radius: 8px;
+    }
+
+    .number {
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.2s;
+        font-weight: bold;
+    }
+
+    button:active {
+        transform: scale(0.95);
+    }
+
+    .back {
+        background: #374151;
+        color: white;
+    }
+
+    .primary {
+        background: #22c55e;
+        color: white;
+    }
+
+    .danger {
+        background: #ef4444;
+        color: white;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .dot {
+        width: 20px;
+        height: 20px;
+        background: #22c55e;
+        border-radius: 50%;
+        margin: 20px auto;
+        animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.2; }
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        margin-top: 15px;
+        text-align: center;
+        margin-right: 5px;
+    }
+
+    .error {
+        color: red;
+        font-size: 50px;
+        text-shadow:0 0 12px red;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- PAGE 1 -->
+    <div id="page1">
+        <h2>Get TokenID</h2>
+        <p class="sub-text">Send the exact amount below for payment to be verifed successfully</p>
+
+        <div class="amount">Amount: NGN 3000</div>
+
+        <div class="payment-box">
+            <p>Pay to local account</p>
+            <div class="payment-row">
+                <p>Bank :</p>
+                <img src="monie.png" alt="logo">
+                <div class="number">6651468869</div>
+            </div> 
+            <p>Name : chokwuani promise onyedika</p>
+
+        </div>
+
+        <div class="buttons">
+            <button class="back" onclick="goBackLink()">Back</button>
+            <button class="primary" onclick="verify()">Verify</button>
+        </div>
+       
+        <p class="sub-text">Verify once payment is made</p>
+    </div>
+
+    <!-- LOADING 1 -->
+    <div id="loading1" class="hidden">
+        <div class="dot"></div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2" class="hidden">
+    <h3>Enter Name on Account</h3>
+    
+    <input id="nameInput" type="text" placeholder="Your Name">
+    <p id="errorMsg" style="color:red; font-size:13px; display:none;">
+        Please enter a valid name (letters only)
+    </p>
+
+    <div class="buttons">
+        <button class="back" onclick="showPage('page1')">Back</button>
+        <button class="primary" onclick="process()">OK</button>
+    </div>
+</div>
+
+    <!-- LOADING 2 -->
+    <div id="loading2" class="hidden">
+        <div class="dot"></div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div id="page3" class="hidden">
+        <div class="error">✖</div>
+        <p>Couldn't find recipant</p>
+        <p class="sub-text">ensure the name you entered is correct.</p>
+
+        <div class="buttons">
+            <button class="back" onclick="showPage('page2')">Back</button>
+            <button class="danger" onclick="retry()">Retry</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function showPage(pageId) {
+    let pages = ["page1", "page2", "page3", "loading1", "loading2"];
+    pages.forEach(p => document.getElementById(p).classList.add("hidden"));
+    document.getElementById(pageId).classList.remove("hidden");
+}
+
+function goBackLink() {
+    window.location.href = "aviatorbot.html";
+}
+
+function verify() {
+    showPage("loading1");
+    setTimeout(() => {
+        showPage("page2");
+    }, 3000);
+}
+
+function process() {
+    let input = document.getElementById("nameInput").value.trim();
+    let error = document.getElementById("errorMsg");
+
+    let nameRegex = /^[A-Za-z\s]+$/;
+
+    if (input === "" || !nameRegex.test(input)) {
+        error.style.display = "block";
+        return;
+    }
+
+    error.style.display = "none";
+
+    showPage("loading2");
+    setTimeout(() => {
+        showPage("page3");
+    }, 10000);
+}
+
+function retry() {
+    showPage("loading2");
+    setTimeout(() => {
+        showPage("page3");
+    }, 10000);
+}
+</script>
+
+</body>
+</html>

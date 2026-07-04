@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>betway AviatorBot</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background:
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url("aviator.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: white;
+    text-align: center;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: #000000;
+    position: fixed;
+    width: 100%;
+    top: 0;
+}
+
+.left-group { width: 60px; display: flex; }
+.right-group { width: 70px; display: flex; justify-content: flex-end; }
+
+.back {
+    font-size: 22px;
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* STATUS DOT */
+.status-dot {
+    width: 18px;
+    height: 18px;
+    background: red;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px red;
+    margin-right: 30px;
+}
+
+.header img {
+            width: 200px;
+            height: 40px;
+            margin-top: 10px;
+        }
+
+/* MAIN */
+.container { margin-top: 150px; }
+
+.flip {
+    margin-bottom: 30px;
+    justify-content: center;
+    font-size: 25px;
+}
+
+/* BOX */
+.box-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.box {
+    width: 300px;
+    height: 180px;
+    border: 2px solid purple;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* GLOW DOTS */
+.glow-dot {
+    width: 12px;
+    height: 12px;
+    background: #00ffff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #00ffff, 0 0 30px #00ffff;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.6); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* LOADING DOT */
+.loading-dot {
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+    animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* REFRESH */
+.refresh {
+    margin-top: 35px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* TIMER */
+.timer {
+    margin-top: 20px;
+    font-size: 20px;
+}
+
+.small-btn {
+    margin-top: 20px;
+    padding: 8px 15px;
+    background: purple;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+}
+
+/* POPUP */
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: #222;
+    padding: 20px;
+    border-radius: 10px;
+    width: 260px;
+    transition: 0.3s;
+    z-index: 10;
+}
+
+.popup.active {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    top: 0;
+    left: 0;
+    display: none;
+}
+
+.overlay.active {
+    display: block;
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-arrow {
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.popup button {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: purple;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+.small-btn {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: purple;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    margin-bottom: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="left-group">
+        <a href="aviatorbot.html" class="back">⬅</a>
+    </div>
+
+    <img src="aviatorbot.png" alt="AviatorBot">
+
+    <div class="right-group">
+        <div class="status-dot" onclick="openPopup()"></div>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="flip">betway Aviator</div>
+
+    <div class="box-wrapper">
+        <div class="glow-dot"></div>
+
+        <div class="box">
+            <div class="loading-dot"></div>
+        </div>
+
+        <div class="glow-dot"></div>
+    </div>
+
+    <div class="refresh" onclick="location.reload()">⟳</div>
+
+    <div class="timer" id="timer">00:00:00</div>
+
+    <a href="more.html" class="small-btn">More</a>
+
+    <div>&copy; 100% Accurate Prediction.</div>
+
+</div>
+
+<!-- POPUP -->
+<div class="overlay" id="overlay" onclick="closePopup()"></div>
+
+<div class="popup" id="popup">
+    <div class="popup-header">
+        <span class="close-arrow" onclick="closePopup()">⬅</span>
+        <span></span>
+    </div>
+
+    <p>No Active TokenID</p>
+
+    <button onclick="goToTokenPage()">Get Token</button>
+</div>
+
+<script>
+// POPUP
+function openPopup() {
+    document.getElementById("popup").classList.add("active");
+    document.getElementById("overlay").classList.add("active");
+}
+
+function closePopup() {
+    document.getElementById("popup").classList.remove("active");
+    document.getElementById("overlay").classList.remove("active");
+}
+
+// REDIRECT
+function goToTokenPage() {
+    window.location.href = "token.html"; // change if needed
+}
+
+// TIMER
+let totalSeconds = 3600;
+
+
+// START
+window.onload = function() {
+    setTimeout(openPopup, 1000); // show popup after 1s
+};
+
+setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
